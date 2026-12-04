@@ -1,5 +1,25 @@
 (() => {
   'use strict';
+  const themeButton = document.querySelector('.theme-toggle');
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const dark = theme === 'dark';
+    themeButton.setAttribute('aria-pressed', String(dark));
+    themeButton.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    themeButton.querySelector('.theme-icon').textContent = dark ? '☀' : '☾';
+    themeButton.querySelector('.theme-label').textContent = dark ? 'Light' : 'Dark';
+  }
+  applyTheme(document.documentElement.dataset.theme || (systemTheme.matches ? 'dark' : 'light'));
+  themeButton.addEventListener('click', () => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme);
+    try { localStorage.setItem('portfolio-theme', theme); } catch (error) { /* The toggle also works without storage. */ }
+  });
+  systemTheme.addEventListener('change', event => {
+    try { if (localStorage.getItem('portfolio-theme')) return; } catch (error) { /* Follow the system when storage is unavailable. */ }
+    applyTheme(event.matches ? 'dark' : 'light');
+  });
   const header = document.querySelector('.site-header');
   const links = [...document.querySelectorAll('nav a')];
   const sections = links.map(link => document.querySelector(link.getAttribute('href')));

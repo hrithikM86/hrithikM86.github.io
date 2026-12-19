@@ -14,6 +14,24 @@
     const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     applyTheme(theme);
   });
+  const playground = document.querySelector('.name-playground');
+  const pikachu = document.querySelector('.pikachu-button');
+  const playStatus = document.querySelector('.play-status');
+  let playTimer;
+  pikachu.addEventListener('click', () => {
+    clearTimeout(playTimer);
+    playground.classList.remove('is-playing');
+    // Read layout so every click can restart the animation, including rapid taps.
+    const width = playground.getBoundingClientRect().width;
+    playground.style.setProperty('--pikachu-travel', Math.max(0, width - pikachu.offsetWidth) + 'px');
+    void playground.offsetWidth;
+    playground.classList.add('is-playing');
+    playStatus.textContent = 'Pika pika! Pikachu is playing with Hrithik Mhatre.';
+    playTimer = setTimeout(() => {
+      playground.classList.remove('is-playing');
+      playStatus.textContent = '';
+    }, 2500);
+  });
   const header = document.querySelector('.site-header');
   const links = [...document.querySelectorAll('nav a')];
   const sections = links.map(link => document.querySelector(link.getAttribute('href')));

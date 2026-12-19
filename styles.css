@@ -23,3 +23,23 @@ main{max-width:1800px;margin:auto}.portfolio-section{display:grid;grid-template-
 @media(max-width:760px){.hero{flex-direction:column;justify-content:center;padding-bottom:32px}.hero-inner{grid-template-columns:minmax(0,1fr) 120px}.portrait{width:120px;height:153px}.affiliation-logos img{width:46px;height:46px}.hero-bottom{position:static;margin-top:44px;width:100%;align-items:flex-end;flex-wrap:wrap;font-size:11px;gap:18px}.home-contact{margin-left:auto;font-size:10px}.contact-label{font-size:9px}.theme-toggle{top:12px;right:12px;padding:5px 8px;font-size:11px}.site-header nav{margin-right:92px;padding:12px 20px;gap:22px}.theme-label{display:inline}}
 @media(max-width:370px){.hero-inner{grid-template-columns:minmax(0,1fr) 96px}.portrait{width:96px;height:125px}.hero-bottom{align-items:flex-start}.home-contact{align-items:flex-start;margin-left:0}.affiliation-logos img{width:46px;height:46px}}
 @media print{.theme-toggle{display:none}:root[data-theme="dark"]{--accent:#1d4ed8;--ink:#111827;--muted:#4b5563;--rule:#e5e7eb;--surface:#fff;background:#fff;color:#111827}[data-theme="dark"] .hero,[data-theme="dark"] .section-body>details,[data-theme="dark"] .edu-card,[data-theme="dark"] .extra-group details,[data-theme="dark"] .extra-group>ol,[data-theme="dark"] #research .section-body>details{background:#fff;color:#111827}[data-theme="dark"] .tagline,[data-theme="dark"] .tagline strong,[data-theme="dark"] .detail-body strong,[data-theme="dark"] .research-description{color:#374151}}
+
+/* A small, always-visible Pikachu plays across the name on request. */
+.name-playground{position:relative;width:fit-content;padding-top:30px;padding-bottom:16px;max-width:100%;--pikachu-travel:0px}
+.pokemon-name{font-family:"Arial Rounded MT Bold","Trebuchet MS",sans-serif;font-weight:900;letter-spacing:-.045em;color:#ffcb05;line-height:1.18;-webkit-text-stroke:2px #2855a1;paint-order:stroke fill;text-shadow:2px 3px 0 #2855a1,3px 5px 0 #19376e;cursor:default}
+.pokemon-name span{display:inline-block;transform-origin:50% 100%}
+.pikachu-button{position:absolute;right:0;top:-44px;width:74px;height:82px;border:0;padding:0;background:transparent;cursor:pointer;z-index:2;transform-origin:50% 90%;filter:drop-shadow(0 4px 2px #19376e20);touch-action:manipulation}
+.pikachu-button svg{display:block;width:100%;height:100%}.pikachu-button:hover{transform:rotate(-8deg) translateY(-3px)}.pikachu-button:focus-visible{border-radius:14px}
+.pikachu-spark{position:absolute;right:48px;top:16px;color:#e7a900;font-size:30px;opacity:0;pointer-events:none}
+.play-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.name-playground.is-playing .pikachu-button{animation:pikachu-play 2.4s ease-in-out both}
+.name-playground.is-playing .pokemon-name span{animation:letter-bounce 600ms ease-in-out 2 350ms}
+.name-playground.is-playing .pokemon-name span+span{animation-delay:950ms}
+.name-playground.is-playing .pikachu-spark{animation:pikachu-spark 2.4s ease-in-out both}
+@keyframes pikachu-play{0%,100%{transform:translate(0,0) rotate(0)}20%{transform:translate(calc(var(--pikachu-travel)*-.3),-25px) rotate(-14deg)}40%{transform:translate(calc(var(--pikachu-travel)*-.65),10px) rotate(12deg)}60%{transform:translate(calc(var(--pikachu-travel)*-1),-22px) rotate(-12deg)}80%{transform:translate(calc(var(--pikachu-travel)*-.4),-10px) rotate(14deg)}}
+@keyframes letter-bounce{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-8px) rotate(-3deg)}}
+@keyframes pikachu-spark{0%,15%,45%,75%,100%{opacity:0;transform:scale(.5)}25%,55%,85%{opacity:1;transform:scale(1.15)}}
+[data-theme="dark"] .pokemon-name{text-shadow:2px 3px 0 #2855a1,3px 5px 0 #102954}[data-theme="dark"] .pikachu-spark{color:#ffda43}
+@media(max-width:760px){.name-playground{padding-top:35px}.pikachu-button{width:58px;height:65px;top:-30px}.pokemon-name{-webkit-text-stroke:1.5px #2855a1;text-shadow:1px 2px 0 #2855a1,2px 3px 0 #19376e}}
+@media(prefers-reduced-motion:reduce){.pikachu-button:hover{transform:none}.name-playground.is-playing .pikachu-spark{opacity:1;transform:none}}
+@media print{.pikachu-button,.pikachu-spark{display:none}.name-playground{padding:0}.pokemon-name{color:#1d4ed8;-webkit-text-stroke:0;text-shadow:none}}

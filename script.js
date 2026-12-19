@@ -22,8 +22,13 @@
     clearTimeout(playTimer);
     playground.classList.remove('is-playing');
     // Read layout so every click can restart the animation, including rapid taps.
-    const width = playground.getBoundingClientRect().width;
-    playground.style.setProperty('--pikachu-travel', Math.max(0, width - pikachu.offsetWidth) + 'px');
+    const name = playground.querySelector('.pokemon-name');
+    const lastWord = playground.querySelector('.last-name');
+    // Keep the run on the final line when the name wraps on a narrow screen.
+    const nameBox = name.getBoundingClientRect();
+    const lastBox = lastWord.getBoundingClientRect();
+    const start = lastBox.top > nameBox.top + nameBox.height / 3 ? lastBox.left : nameBox.left;
+    playground.style.setProperty('--pikachu-travel', Math.max(0, pikachu.getBoundingClientRect().left - start) + 'px');
     void playground.offsetWidth;
     playground.classList.add('is-playing');
     playStatus.textContent = 'Pika pika! Pikachu is playing with Hrithik Mhatre.';

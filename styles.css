@@ -24,22 +24,22 @@ main{max-width:1800px;margin:auto}.portfolio-section{display:grid;grid-template-
 @media(max-width:370px){.hero-inner{grid-template-columns:minmax(0,1fr) 96px}.portrait{width:96px;height:125px}.hero-bottom{align-items:flex-start}.home-contact{align-items:flex-start;margin-left:0}.affiliation-logos img{width:46px;height:46px}}
 @media print{.theme-toggle{display:none}:root[data-theme="dark"]{--accent:#1d4ed8;--ink:#111827;--muted:#4b5563;--rule:#e5e7eb;--surface:#fff;background:#fff;color:#111827}[data-theme="dark"] .hero,[data-theme="dark"] .section-body>details,[data-theme="dark"] .edu-card,[data-theme="dark"] .extra-group details,[data-theme="dark"] .extra-group>ol,[data-theme="dark"] #research .section-body>details{background:#fff;color:#111827}[data-theme="dark"] .tagline,[data-theme="dark"] .tagline strong,[data-theme="dark"] .detail-body strong,[data-theme="dark"] .research-description{color:#374151}}
 
-/* A small, always-visible Pikachu plays across the name on request. */
-.name-playground{position:relative;width:fit-content;padding-top:12px;padding-bottom:16px;max-width:100%;--pikachu-travel:0px}
+/* A small, always-visible Pichu plays across the name on request. */
+.name-playground{position:relative;width:fit-content;padding-top:12px;padding-bottom:16px;max-width:100%;--pichu-travel:0px}
 .pokemon-name{font-family:"Arial Rounded MT Bold","Trebuchet MS",sans-serif;font-weight:900;letter-spacing:-.045em;color:#ffcb05;line-height:1.18;-webkit-text-stroke:2px #2855a1;paint-order:stroke fill;text-shadow:2px 3px 0 #2855a1,3px 5px 0 #19376e;cursor:default;padding-right:74px}
 .pokemon-name span{display:inline-block;transform-origin:50% 100%}
-.pikachu-button{font-size:inherit;position:absolute;left:100%;bottom:.16em;width:74px;height:82px;border:0;padding:0;background:transparent;cursor:pointer;z-index:2;transform-origin:50% 90%;filter:drop-shadow(0 4px 2px #19376e20);touch-action:manipulation}
-.pikachu-button svg{display:block;width:100%;height:100%}.pikachu-button:hover{filter:drop-shadow(0 0 7px #ffcb0580)}.pikachu-button:focus-visible{border-radius:14px}
-.pikachu-spark{position:absolute;right:48px;top:16px;color:#e7a900;font-size:30px;opacity:0;pointer-events:none}
+.pichu-button{font-size:inherit;position:absolute;left:100%;bottom:.16em;width:74px;height:82px;border:0;padding:0;background:transparent;cursor:pointer;z-index:2;transform-origin:50% 90%;filter:drop-shadow(0 4px 2px #19376e20);touch-action:manipulation}
+.pichu-button svg{display:block;width:100%;height:100%}.pichu-button:hover{filter:drop-shadow(0 0 7px #ffcb0580)}.pichu-button:focus-visible{border-radius:14px}
+.pichu-spark{position:absolute;right:48px;top:16px;color:#e7a900;font-size:30px;opacity:0;pointer-events:none}
 .play-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.name-playground.is-playing .pikachu-button{animation:pikachu-play var(--run-duration,4s) linear both}
-.name-playground.is-playing .pikachu-spark{animation:pikachu-spark var(--run-duration,4s) ease-in-out both}
-@keyframes pikachu-play{0%{transform:translateX(0) scaleX(-1)}45%{transform:translateX(calc(-1 * var(--pikachu-travel))) scaleX(-1)}50%{transform:translateX(calc(-1 * var(--pikachu-travel))) scaleX(1)}95%,100%{transform:translateX(0) scaleX(1)}}
-@keyframes pikachu-spark{0%,15%,45%,75%,100%{opacity:0;transform:scale(.5)}25%,55%,85%{opacity:1;transform:scale(1.15)}}
-[data-theme="dark"] .pokemon-name{text-shadow:2px 3px 0 #2855a1,3px 5px 0 #102954}[data-theme="dark"] .pikachu-spark{color:#ffda43}
-@media(max-width:760px){.name-playground{padding-top:12px}.pikachu-button{width:58px;height:65px;bottom:.16em}.pokemon-name{padding-right:58px}.pokemon-name{-webkit-text-stroke:1.5px #2855a1;text-shadow:1px 2px 0 #2855a1,2px 3px 0 #19376e}}
-@media(prefers-reduced-motion:reduce){.pikachu-button:hover{transform:none}.name-playground.is-playing .pikachu-spark{opacity:1;transform:none}}
-@media print{.pikachu-button,.pikachu-spark{display:none}.name-playground{padding:0}.pokemon-name{color:#1d4ed8;-webkit-text-stroke:0;text-shadow:none}}
+.name-playground.is-playing .pichu-button{animation:pichu-play var(--run-duration,4s) linear both}
+.name-playground.is-playing .pichu-spark{animation:pichu-spark var(--run-duration,4s) ease-in-out both}
+@keyframes pichu-play{0%,100%{transform:translateX(0)}50%{transform:translateX(calc(-1 * var(--pichu-travel)))}}
+@keyframes pichu-spark{0%,15%,45%,75%,100%{opacity:0;transform:scale(.5)}25%,55%,85%{opacity:1;transform:scale(1.15)}}
+[data-theme="dark"] .pokemon-name{text-shadow:2px 3px 0 #2855a1,3px 5px 0 #102954}[data-theme="dark"] .pichu-spark{color:#ffda43}
+@media(max-width:760px){.name-playground{padding-top:12px}.pichu-button{width:58px;height:65px;bottom:.16em}.pokemon-name{padding-right:58px}.pokemon-name{-webkit-text-stroke:1.5px #2855a1;text-shadow:1px 2px 0 #2855a1,2px 3px 0 #19376e}}
+@media(prefers-reduced-motion:reduce){.pichu-button:hover{transform:none}.name-playground.is-playing .pichu-spark{opacity:1;transform:none}}
+@media print{.pichu-button,.pichu-spark{display:none}.name-playground{padding:0}.pokemon-name{color:#1d4ed8;-webkit-text-stroke:0;text-shadow:none}}
 
 .pokemon-name .last-name{position:relative}
 .affiliation-logos img{width:74px;height:74px}
@@ -51,11 +51,18 @@ main{max-width:1800px;margin:auto}.portfolio-section{display:grid;grid-template-
 .pokemon-name .name-letter{position:relative;z-index:1}
 .pokemon-name .name-letter:nth-child(even){z-index:3}
 .pokemon-name .name-word,.pokemon-name .last-name{white-space:nowrap}
-.pikachu-leg{transform-box:view-box;transform-origin:60px 125px}
-.is-playing .pikachu-leg-left{animation:running-stride 180ms ease-in-out infinite alternate}
-.is-playing .pikachu-leg-right{animation:running-stride 180ms ease-in-out infinite alternate-reverse}
-.is-playing .pikachu-arms{transform-origin:60px 92px;animation:running-arms 180ms ease-in-out infinite alternate}
-.is-playing .pikachu-tail{transform-origin:90px 95px;animation:running-tail 360ms ease-in-out infinite alternate}
-@keyframes running-stride{from{transform:translateX(-5px) skewX(-18deg) scaleY(.86)}to{transform:translateX(5px) skewX(18deg) scaleY(1)}}
-@keyframes running-arms{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
-@keyframes running-tail{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+/* Animate clipped layers of the supplied Pichu artwork without altering it. */
+.pichu-button .pichu-idle{display:block;width:100%;height:100%;object-fit:contain}
+.pichu-button .pichu-run-sprite{display:none;position:absolute;left:0;right:0;bottom:4px;aspect-ratio:1;transform-origin:center}
+.pichu-run-sprite img{position:absolute;inset:0;display:block;width:100%;height:100%}
+.pichu-body{clip-path:polygon(0 0,100% 0,100% 88%,0 88%)}
+.pichu-foot-left{clip-path:polygon(17% 88%,37% 88%,37% 100%,17% 100%)}
+.pichu-foot-right{clip-path:polygon(43% 88%,64% 88%,64% 100%,43% 100%)}
+.is-playing .pichu-idle{visibility:hidden}
+.is-playing .pichu-run-sprite{display:block;animation:pichu-facing var(--run-duration,4s) steps(1,end) both}
+.pichu-foot{transform-origin:50% 99%;will-change:transform}
+.is-playing .pichu-foot-left{animation:pichu-stride 480ms cubic-bezier(.45,0,.55,1) infinite}
+.is-playing .pichu-foot-right{animation:pichu-stride 480ms cubic-bezier(.45,0,.55,1) -240ms infinite}
+@keyframes pichu-stride{0%,100%{transform:translateX(-4px) skewX(-8deg) scaleY(.92)}50%{transform:translateX(4px) skewX(8deg) scaleY(1)}}
+@keyframes pichu-facing{0%{transform:perspective(200px) rotateY(-24deg) scaleX(1)}50%,100%{transform:perspective(200px) rotateY(24deg) scaleX(-1)}}
+@media(prefers-reduced-motion:reduce){.is-playing .pichu-idle{visibility:visible}.is-playing .pichu-run-sprite{display:none}}

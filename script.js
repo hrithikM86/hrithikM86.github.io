@@ -15,10 +15,10 @@
     applyTheme(theme);
   });
   const playground = document.querySelector('.name-playground');
-  const pikachu = document.querySelector('.pikachu-button');
+  const pichu = document.querySelector('.pichu-button');
   const playStatus = document.querySelector('.play-status');
   let playTimer;
-  pikachu.addEventListener('click', () => {
+  pichu.addEventListener('click', () => {
     clearTimeout(playTimer);
     playground.classList.remove('is-playing');
     // Read layout so every click can restart the animation, including rapid taps.
@@ -28,13 +28,13 @@
     const nameBox = name.getBoundingClientRect();
     const lastBox = lastWord.getBoundingClientRect();
     const start = lastBox.top > nameBox.top + nameBox.height / 3 ? lastBox.left : nameBox.left;
-    const distance = Math.max(0, pikachu.getBoundingClientRect().left - start);
+    const distance = Math.max(0, pichu.getBoundingClientRect().left - start);
     const duration = Math.max(2800, distance * 12);
-    playground.style.setProperty('--pikachu-travel', distance + 'px');
+    playground.style.setProperty('--pichu-travel', distance + 'px');
     playground.style.setProperty('--run-duration', duration + 'ms');
     void playground.offsetWidth;
     playground.classList.add('is-playing');
-    playStatus.textContent = 'Pika pika! Pikachu is playing with Hrithik Mhatre.';
+    playStatus.textContent = 'Pichu! Pichu is playing with Hrithik Mhatre.';
     playTimer = setTimeout(() => {
       playground.classList.remove('is-playing');
       playStatus.textContent = '';

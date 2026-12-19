@@ -66,3 +66,11 @@ main{max-width:1800px;margin:auto}.portfolio-section{display:grid;grid-template-
 @keyframes pichu-stride{0%,100%{transform:translateX(-4px) skewX(-8deg) scaleY(.92)}50%{transform:translateX(4px) skewX(8deg) scaleY(1)}}
 @keyframes pichu-facing{0%{transform:perspective(200px) rotateY(-24deg) scaleX(1)}50%,100%{transform:perspective(200px) rotateY(24deg) scaleX(-1)}}
 @media(prefers-reduced-motion:reduce){.is-playing .pichu-idle{visibility:visible}.is-playing .pichu-run-sprite{display:none}}
+
+/* Logo-style letterforms, rather than a recolored rounded system font. */
+@font-face{font-family:'Pokemon Solid';src:url('fonts/pokemon-solid.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+.pokemon-name{font-family:'Pokemon Solid',sans-serif;font-weight:400;font-size:clamp(38px,5.4vw,84px);letter-spacing:.015em;line-height:1.5;color:#ffcb05;-webkit-text-stroke:.09em #326bb1;paint-order:stroke fill;text-shadow:-.025em .045em 0 #c7a008,-.05em .09em 0 #326bb1,-.09em .14em 0 #21386b}
+[data-theme="dark"] .pokemon-name{text-shadow:-.025em .045em 0 #c7a008,-.05em .09em 0 #326bb1,-.09em .14em 0 #172c59}
+.pokemon-name .name-letter{padding-inline:.015em}
+@media(max-width:760px){.pokemon-name{font-size:clamp(30px,7.5vw,56px);letter-spacing:.005em;-webkit-text-stroke:.09em #326bb1;text-shadow:-.025em .045em 0 #c7a008,-.05em .09em 0 #326bb1,-.09em .14em 0 #21386b}}
+@media print{.pokemon-name,[data-theme="dark"] .pokemon-name{color:#1d4ed8;-webkit-text-stroke:0;text-shadow:none}}

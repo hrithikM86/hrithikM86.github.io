@@ -28,14 +28,17 @@
     const nameBox = name.getBoundingClientRect();
     const lastBox = lastWord.getBoundingClientRect();
     const start = lastBox.top > nameBox.top + nameBox.height / 3 ? lastBox.left : nameBox.left;
-    playground.style.setProperty('--pikachu-travel', Math.max(0, pikachu.getBoundingClientRect().left - start) + 'px');
+    const distance = Math.max(0, pikachu.getBoundingClientRect().left - start);
+    const duration = Math.max(2800, distance * 12);
+    playground.style.setProperty('--pikachu-travel', distance + 'px');
+    playground.style.setProperty('--run-duration', duration + 'ms');
     void playground.offsetWidth;
     playground.classList.add('is-playing');
     playStatus.textContent = 'Pika pika! Pikachu is playing with Hrithik Mhatre.';
     playTimer = setTimeout(() => {
       playground.classList.remove('is-playing');
       playStatus.textContent = '';
-    }, 2500);
+    }, duration + 50);
   });
   const header = document.querySelector('.site-header');
   const links = [...document.querySelectorAll('nav a')];

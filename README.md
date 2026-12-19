@@ -4,7 +4,7 @@ A static portfolio at https://hrithikM86.github.io/, using the visual theme of [
 
 ## Content and layout
 
-The introduction retains the original portrait, four affiliation logos, name, and institution lines. A full-screen introduction leads into Education, Publications, Work Experience, Research Projects, and Extracurricular.
+The introduction retains the original portrait, three affiliation logos, name, and institution lines. A full-screen introduction leads into Education, Publications, Work Experience, Research Projects, and Extracurricular.
 
 Research Projects combines all previous research, technical projects, and international experience. The first two entries are Forecasting the Real World with AI Agents and Error Propagation and Recovery in Multi-Agent Systems, transcribed from the supplied research screenshot. The remaining original entries and their links are preserved. Achievements, competitions, leadership, skills and courses, and activities remain separate subsections within Extracurricular.
 

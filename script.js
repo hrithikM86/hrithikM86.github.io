@@ -14,57 +14,6 @@
     const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     applyTheme(theme);
   });
-  const playground = document.querySelector('.name-playground');
-  const pichu = document.querySelector('.pichu-button');
-  const playStatus = document.querySelector('.play-status');
-  const hero = document.querySelector('.hero');
-  const portrait = document.querySelector('.portrait');
-  let orbitStage;
-  let orbitAnimation;
-  function stopPhotoRun() {
-    const restoreFocus = orbitStage?.contains(document.activeElement);
-    orbitAnimation?.cancel();
-    orbitAnimation = undefined;
-    orbitStage?.remove();
-    orbitStage = undefined;
-    pichu.style.visibility = '';
-    playStatus.textContent = '';
-    if (restoreFocus) pichu.focus({ preventScroll: true });
-  }
-  pichu.addEventListener('click', () => {
-    stopPhotoRun();
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      playStatus.textContent = 'Pichu is keeping watch beside your photo!';
-      return;
-    }
-    const photo = portrait.getBoundingClientRect();
-    const container = hero.getBoundingClientRect();
-    const x = photo.left - container.left;
-    const y = photo.top - container.top;
-    const w = photo.width;
-    const h = photo.height;
-    const r = Math.min(parseFloat(getComputedStyle(portrait).borderTopLeftRadius) || 0, w / 2, h / 2);
-    // The path is the photo's actual rounded border, not its bounding rectangle.
-    const path = `M ${x+r} ${y} H ${x+w-r} A ${r} ${r} 0 0 1 ${x+w} ${y+r} V ${y+h-r} A ${r} ${r} 0 0 1 ${x+w-r} ${y+h} H ${x+r} A ${r} ${r} 0 0 1 ${x} ${y+h-r} V ${y+r} A ${r} ${r} 0 0 1 ${x+r} ${y} Z`;
-    orbitStage = document.createElement('div');
-    orbitStage.className = 'photo-run is-playing';
-    const runner = pichu.cloneNode(true);
-    runner.className = 'pichu-button photo-runner';
-    runner.setAttribute('aria-label', 'Stop Pichu running around the photo');
-    runner.title = 'Click to bring Pichu back';
-    runner.style.offsetPath = `path('${path}')`;
-    runner.addEventListener('click', stopPhotoRun);
-    orbitStage.append(runner);
-    hero.append(orbitStage);
-    pichu.style.visibility = 'hidden';
-    playStatus.textContent = 'Pichu is running around the border of my photo!';
-    const perimeter = 2 * (w+h-4*r) + 2 * Math.PI*r;
-    orbitAnimation = runner.animate([{offsetDistance:'0%'},{offsetDistance:'100%'}], {
-      duration: Math.max(6500, perimeter * 11), easing: 'linear', iterations: 1
-    });
-    orbitAnimation.onfinish = stopPhotoRun;
-  });
-  window.addEventListener('resize', stopPhotoRun);
   const header = document.querySelector('.site-header');
   const links = [...document.querySelectorAll('nav a')];
   const sections = links.map(link => document.querySelector(link.getAttribute('href')));

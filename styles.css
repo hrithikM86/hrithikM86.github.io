@@ -69,8 +69,15 @@ main{max-width:1800px;margin:auto}.portfolio-section{display:grid;grid-template-
 
 /* Logo-style letterforms, rather than a recolored rounded system font. */
 @font-face{font-family:'Pokemon Solid';src:url('fonts/pokemon-solid.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-.pokemon-name{font-family:'Pokemon Solid',sans-serif;font-weight:400;font-size:clamp(38px,5.4vw,84px);letter-spacing:.015em;line-height:1.5;color:#ffcb05;-webkit-text-stroke:.09em #326bb1;paint-order:stroke fill;text-shadow:-.025em .045em 0 #c7a008,-.05em .09em 0 #326bb1,-.09em .14em 0 #21386b}
+.pokemon-name{font-family:'Pokemon Solid',sans-serif;font-weight:400;font-size:clamp(42px,6vw,94px);letter-spacing:.015em;line-height:1.5;color:#ffcb05;-webkit-text-stroke:.15em #326bb1;paint-order:stroke fill;text-shadow:-.025em .045em 0 #c7a008,-.05em .09em 0 #326bb1,-.09em .14em 0 #21386b}
 [data-theme="dark"] .pokemon-name{text-shadow:-.025em .045em 0 #c7a008,-.05em .09em 0 #326bb1,-.09em .14em 0 #172c59}
 .pokemon-name .name-letter{padding-inline:.015em}
-@media(max-width:760px){.pokemon-name{font-size:clamp(30px,7.5vw,56px);letter-spacing:.005em;-webkit-text-stroke:.09em #326bb1;text-shadow:-.025em .045em 0 #c7a008,-.05em .09em 0 #326bb1,-.09em .14em 0 #21386b}}
+@media(max-width:760px){.pokemon-name{font-size:clamp(32px,8.1vw,62px);letter-spacing:.005em;-webkit-text-stroke:.15em #326bb1;text-shadow:-.025em .045em 0 #c7a008,-.05em .09em 0 #326bb1,-.09em .14em 0 #21386b}}
 @media print{.pokemon-name,[data-theme="dark"] .pokemon-name{color:#1d4ed8;-webkit-text-stroke:0;text-shadow:none}}
+
+/* Anchor Pichu's feet to the rounded photo border and rotate with its tangent. */
+.photo-run{position:absolute;inset:0;z-index:6;pointer-events:none}
+.photo-runner.pichu-button{position:absolute;left:0;top:0;bottom:auto;width:58px;height:65px;font-size:16px;pointer-events:auto;offset-anchor:50% calc(100% - 5px);offset-rotate:auto;filter:drop-shadow(0 2px 2px #19376e30)}
+.photo-run .pichu-run-sprite{animation:none;transform:scaleX(-1)}
+@media(max-width:760px){.photo-runner.pichu-button{width:42px;height:48px}}
+@media print{.photo-run{display:none}}

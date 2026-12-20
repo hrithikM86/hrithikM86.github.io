@@ -4,4 +4,4 @@
 
 The built-in image generation tool was attempted for a six-frame left-facing running strip, preserving Pichu's design and fixed foot baseline, but failed with a network error. No generated asset is used.
 
-CSS mirrors Pichu at the turnaround, animates opposing foot strides around the ground baseline, and restores the original artwork beside the final e after the run.
+Clicking Pichu starts a lap around the actual rounded portrait border. CSS anchors its feet to the path and rotates it along the tangent at each corner. Opposing foot strides use the supplied artwork. Completing the lap, clicking the runner, or resizing restores Pichu beside the final e.
